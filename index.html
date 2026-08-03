@@ -113,13 +113,13 @@ aside::-webkit-scrollbar-thumb,main::-webkit-scrollbar-thumb{background:var(--sb
     <div class="tag" data-filter="tag" data-value="ac"><span class="dash"></span><span data-en="angels & computers" data-ru="ангелы и компьютеры">angels & computers</span></div>
     <div class="spacer"></div>
     <div class="sec-label" data-en="colors" data-ru="цвета">colors</div>
-    <div class="tag" data-filter="color" data-value="glamour"><span class="cdot" style="background:var(--glamour)"></span><span>glamour magenta</span></div>
-    <div class="tag" data-filter="color" data-value="lilac"><span class="cdot" style="background:var(--lilac)"></span><span>forgotten lilac</span></div>
-    <div class="tag" data-filter="color" data-value="turquoise"><span class="cdot" style="background:var(--turquoise)"></span><span>runet turquoise</span></div>
-    <div class="tag" data-filter="color" data-value="gold"><span class="cdot" style="background:var(--gold)"></span><span>wedding gold</span></div>
-    <div class="tag" data-filter="color" data-value="meadow"><span class="cdot" style="background:var(--meadow)"></span><span>meadow screensaver</span></div>
-    <div class="tag" data-filter="color" data-value="rose"><span class="cdot" style="background:var(--rose)"></span><span>balcony rose</span></div>
-    <div class="tag" data-filter="color" data-value="deep"><span class="cdot" style="background:var(--deep)"></span><span>deep desktop</span></div>
+    <div class="tag" data-filter="color" data-value="glamour"><span class="cdot" style="background:var(--glamour)"></span><span data-en="glamour magenta" data-ru="гламурная маджента">glamour magenta</span></div>
+    <div class="tag" data-filter="color" data-value="lilac"><span class="cdot" style="background:var(--lilac)"></span><span data-en="forgotten lilac" data-ru="позабытый лиловый">forgotten lilac</span></div>
+    <div class="tag" data-filter="color" data-value="turquoise"><span class="cdot" style="background:var(--turquoise)"></span><span data-en="runet turquoise" data-ru="рунетная бирюза">runet turquoise</span></div>
+    <div class="tag" data-filter="color" data-value="gold"><span class="cdot" style="background:var(--gold)"></span><span data-en="wedding gold" data-ru="свадебное золото">wedding gold</span></div>
+    <div class="tag" data-filter="color" data-value="meadow"><span class="cdot" style="background:var(--meadow)"></span><span data-en="meadow screensaver" data-ru="луговой скринсэйвер">meadow screensaver</span></div>
+    <div class="tag" data-filter="color" data-value="rose"><span class="cdot" style="background:var(--rose)"></span><span data-en="balcony rose" data-ru="балконный розовый">balcony rose</span></div>
+    <div class="tag" data-filter="color" data-value="deep"><span class="cdot" style="background:var(--deep)"></span><span data-en="deep desktop" data-ru="глубокий десктопный">deep desktop</span></div>
     <div class="spacer"></div>
     <div class="nav-sections">
       <a class="nav-link" href="about.html" data-en="about this archive" data-ru="об архиве"><span class="dash">—</span><span data-en="about this archive" data-ru="об архиве">about this archive</span></a>
@@ -993,7 +993,43 @@ const RAW_FILES = [
 
 const BASE_URL = "https://raw.githubusercontent.com/Lshfn/shablony/main/";
 
-// (magenta/glamour, green/meadow, blue/deep, pink/rose, gold, turquoise, lilac)
+// Dominant-color classification based on the actual image pixels.
+// Results are cached locally, so each file normally needs to be analysed only once.
+const COLOR_PALETTE = {
+  glamour: [216, 79, 138],
+  lilac: [152, 112, 200],
+  turquoise: [54, 173, 168],
+  gold: [196, 160, 48],
+  meadow: [82, 168, 100],
+  rose: [212, 88, 120],
+  deep: [56, 72, 176]
+};
+
+const COLOR_CACHE_KEY = 'photoshop-ru-dominant-colors-v3';
+const COLOR_ANALYSIS_SIZE = 48;
+const COLOR_ANALYSIS_CONCURRENCY = 3;
+const colorJobs = new Map();
+let colorAnalysisStarted = false;
+let colorCache = {};
+let colorCacheTimer = null;
+
+try {
+  colorCache = JSON.parse(localStorage.getItem(COLOR_CACHE_KEY) || '{}');
+} catch (e) {
+  colorCache = {};
+}
+
+function saveColorCacheSoon() {
+  clearTimeout(colorCacheTimer);
+  colorCacheTimer = setTimeout(() => {
+    try {
+      localStorage.setItem(COLOR_CACHE_KEY, JSON.stringify(colorCache));
+    } catch (e) {}
+  }, 300);
+}
+
+// Used only when an image cannot be loaded or its canvas cannot be read.
+// Unlike the old version, this fallback is deterministic and never random.
 function detectColor(filename) {
   const lower = filename.toLowerCase();
   if (lower.includes('glamour') || lower.includes('magenta')) return 'glamour';
@@ -1002,16 +1038,163 @@ function detectColor(filename) {
   if (lower.includes('rose') || lower.includes('pink')) return 'rose';
   if (lower.includes('gold') || lower.includes('yellow')) return 'gold';
   if (lower.includes('turquoise') || lower.includes('cyan')) return 'turquoise';
-  if (lower.includes('lilac') || lower.includes('purple')) return 'lilac';
-  
-
-  if (lower.includes('mp')) return Math.random() > 0.5 ? 'glamour' : 'deep';
-  if (lower.includes('ff')) return 'rose';
-  if (lower.includes('bp')) return 'turquoise';
-  if (lower.includes('fd')) return 'lilac';
-  if (lower.includes('qc')) return 'gold';
-  if (lower.includes('ac')) return 'meadow';
+  if (lower.includes('lilac') || lower.includes('purple') || lower.includes('violet')) return 'lilac';
   return 'deep';
+}
+
+function rgbToLab(r, g, b) {
+  r /= 255; g /= 255; b /= 255;
+  r = r > 0.04045 ? Math.pow((r + 0.055) / 1.055, 2.4) : r / 12.92;
+  g = g > 0.04045 ? Math.pow((g + 0.055) / 1.055, 2.4) : g / 12.92;
+  b = b > 0.04045 ? Math.pow((b + 0.055) / 1.055, 2.4) : b / 12.92;
+
+  let x = (r * 0.4124 + g * 0.3576 + b * 0.1805) / 0.95047;
+  let y = (r * 0.2126 + g * 0.7152 + b * 0.0722);
+  let z = (r * 0.0193 + g * 0.1192 + b * 0.9505) / 1.08883;
+
+  const f = v => v > 0.008856 ? Math.cbrt(v) : (7.787 * v) + (16 / 116);
+  x = f(x); y = f(y); z = f(z);
+  return [(116 * y) - 16, 500 * (x - y), 200 * (y - z)];
+}
+
+function rgbToSaturationAndLightness(r, g, b) {
+  r /= 255; g /= 255; b /= 255;
+  const max = Math.max(r, g, b);
+  const min = Math.min(r, g, b);
+  const lightness = (max + min) / 2;
+  const delta = max - min;
+  const saturation = delta === 0 ? 0 : delta / (1 - Math.abs(2 * lightness - 1));
+  return [saturation, lightness];
+}
+
+const COLOR_PALETTE_LAB = Object.fromEntries(
+  Object.entries(COLOR_PALETTE).map(([name, rgb]) => [name, rgbToLab(...rgb)])
+);
+
+function analyseDominantColor(img) {
+  const canvas = document.createElement('canvas');
+  canvas.width = COLOR_ANALYSIS_SIZE;
+  canvas.height = COLOR_ANALYSIS_SIZE;
+  const ctx = canvas.getContext('2d', {willReadFrequently: true});
+  ctx.clearRect(0, 0, canvas.width, canvas.height);
+  ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+
+  const pixels = ctx.getImageData(0, 0, canvas.width, canvas.height).data;
+  const scores = Object.fromEntries(Object.keys(COLOR_PALETTE).map(name => [name, 0]));
+  let usablePixels = 0;
+
+  for (let i = 0; i < pixels.length; i += 4) {
+    const alpha = pixels[i + 3] / 255;
+    if (alpha < 0.12) continue;
+
+    const r = pixels[i];
+    const g = pixels[i + 1];
+    const b = pixels[i + 2];
+    const [saturation, lightness] = rgbToSaturationAndLightness(r, g, b);
+
+    // Neutral backgrounds still count a little, but chromatic areas count much more.
+    const chromaWeight = saturation < 0.08
+      ? 0.035
+      : 0.20 + 1.80 * Math.pow(saturation, 1.35);
+    const lightnessWeight = 0.65 + 0.35 * (1 - Math.abs(lightness - 0.5) * 2);
+    const pixelWeight = alpha * chromaWeight * lightnessWeight;
+    const lab = rgbToLab(r, g, b);
+
+    for (const [name, target] of Object.entries(COLOR_PALETTE_LAB)) {
+      const dL = lab[0] - target[0];
+      const da = lab[1] - target[1];
+      const db = lab[2] - target[2];
+      const distanceSquared = dL * dL + da * da + db * db;
+      // Gaussian similarity in perceptual Lab space.
+      scores[name] += pixelWeight * Math.exp(-distanceSquared / (2 * 34 * 34));
+    }
+    usablePixels++;
+  }
+
+  if (!usablePixels) throw new Error('No readable pixels');
+  return Object.entries(scores).sort((a, b) => b[1] - a[1])[0][0];
+}
+
+function setImageColor(index, color) {
+  const im = IMAGES[index];
+  im.c = color;
+  colorCache[im.f] = color;
+  saveColorCacheSoon();
+
+  document.querySelectorAll(`.card[data-index="${index}"]`).forEach(card => {
+    card.dataset.color = color;
+  });
+
+  if (activeColor) applyFilter();
+}
+
+function classifyImage(index, loadedImage = null) {
+  const im = IMAGES[index];
+  if (im.c !== 'pending') return Promise.resolve(im.c);
+  if (colorJobs.has(im.f)) return colorJobs.get(im.f);
+
+  const job = new Promise(resolve => {
+    const finish = img => {
+      let color;
+      try {
+        color = analyseDominantColor(img);
+      } catch (e) {
+        color = detectColor(im.f);
+      }
+      setImageColor(index, color);
+      resolve(color);
+    };
+
+    if (loadedImage && loadedImage.complete && loadedImage.naturalWidth) {
+      finish(loadedImage);
+      return;
+    }
+
+    const probe = new Image();
+    probe.crossOrigin = 'anonymous';
+    probe.decoding = 'async';
+    probe.onload = () => finish(probe);
+    probe.onerror = () => {
+      const fallback = detectColor(im.f);
+      setImageColor(index, fallback);
+      resolve(fallback);
+    };
+    probe.src = im.u;
+  }).finally(() => colorJobs.delete(im.f));
+
+  colorJobs.set(im.f, job);
+  return job;
+}
+
+function idlePause() {
+  return new Promise(resolve => {
+    if ('requestIdleCallback' in window) {
+      requestIdleCallback(() => resolve(), {timeout: 120});
+    } else {
+      setTimeout(resolve, 0);
+    }
+  });
+}
+
+function startColorAnalysis() {
+  if (colorAnalysisStarted) return;
+  colorAnalysisStarted = true;
+
+  const queue = IMAGES
+    .map((im, index) => ({im, index}))
+    .filter(({im}) => im.c === 'pending')
+    .map(({index}) => index);
+  let cursor = 0;
+
+  async function worker() {
+    while (cursor < queue.length) {
+      const index = queue[cursor++];
+      await classifyImage(index);
+      await idlePause();
+    }
+  }
+
+  for (let i = 0; i < COLOR_ANALYSIS_CONCURRENCY; i++) worker();
 }
 
 function extractTags(filename) {
@@ -1034,7 +1217,7 @@ const IMAGES = RAW_FILES.map(item => ({
   f: item.f,
   u: BASE_URL + item.u,
   t: extractTags(item.f),
-  c: detectColor(item.f)
+  c: colorCache[item.f] || 'pending'
 }));
 
 let activeTag = 'all';
@@ -1049,13 +1232,16 @@ function buildGrid() {
     const im = IMAGES[i];
     const card = document.createElement('div');
     card.className = 'card';
+    card.dataset.index = i;
     card.dataset.tags = im.t.join(',');
     card.dataset.color = im.c;
     
     const img = document.createElement('img');
-    img.src = im.u;
+    img.crossOrigin = 'anonymous';
+    img.decoding = 'async';
     img.alt = im.f;
     img.loading = 'lazy';
+    img.src = im.u;
     
     const skel = document.createElement('div');
     skel.className = 'skel';
@@ -1063,6 +1249,7 @@ function buildGrid() {
     img.onload = () => {
       img.classList.add('loaded');
       skel.style.display = 'none';
+      if (im.c === 'pending') classifyImage(i, img);
     };
     img.onerror = () => {
       skel.style.display = 'none';
@@ -1178,6 +1365,7 @@ function toggleLang(btn) {
 }
 
 buildGrid();
+startColorAnalysis();
 </script>
 
 <!-- ════════════════ CONTEXT MENU ════════════════ -->
