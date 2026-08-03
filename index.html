@@ -104,12 +104,12 @@ aside::-webkit-scrollbar-thumb,main::-webkit-scrollbar-thumb{background:var(--sb
   <aside id="sidebar">
     <div class="sec-label" data-en="descriptions" data-ru="описания">descriptions</div>
     <div class="tag active" data-filter="tag" data-value="all"><span class="dash">—</span><span data-en="everything" data-ru="всё">everything</span></div>
-    <div class="tag" data-filter="tag" data-value="mp"><span class="dash"></span><span data-en="missing people" data-ru="пропавшие">missing people</span></div>
+    <div class="tag" data-filter="tag" data-value="mp"><span class="dash"></span><span data-en="missing people" data-ru="отсутствующие лица">missing people</span></div>
     <div class="tag" data-filter="tag" data-value="ff"><span class="dash"></span><span data-en="familiar faces" data-ru="известные лица">familiar faces</span></div>
     <div class="tag" data-filter="tag" data-value="bp"><span class="dash"></span><span data-en="backgrounds" data-ru="фоны">backgrounds</span></div>
     <div class="tag" data-filter="tag" data-value="fd"><span class="dash"></span><span data-en="fragments of decor" data-ru="фрагменты декора">fragments of decor</span></div>
     <div class="tag" data-filter="tag" data-value="dk"><span class="dash"></span><span data-en="don't know yet" data-ru="ещё не знаю">don't know yet</span></div>
-    <div class="tag" data-filter="tag" data-value="qc"><span class="dash"></span><span data-en="queer & cute" data-ru="квир и мило">queer & cute</span></div>
+    <div class="tag" data-filter="tag" data-value="qc"><span class="dash"></span><span data-en="queer & cute" data-ru="квирное и милое">queer & cute</span></div>
     <div class="tag" data-filter="tag" data-value="ac"><span class="dash"></span><span data-en="angels & computers" data-ru="ангелы и компьютеры">angels & computers</span></div>
     <div class="spacer"></div>
     <div class="sec-label" data-en="colors" data-ru="цвета">colors</div>
@@ -126,7 +126,7 @@ aside::-webkit-scrollbar-thumb,main::-webkit-scrollbar-thumb{background:var(--sb
       <a class="nav-link" href="https://www.are.na/danaia-ivansa/templates-in-action" target="_blank" rel="noopener" data-en="my friends' templates" data-ru="шаблоны друзей"><span class="dash">—</span><span data-en="my friends' templates" data-ru="шаблоны друзей">my friends' templates</span></a>
       <a class="nav-link" href="https://dariaivans.neocities.org/" target="_blank" rel="noopener" data-en="about me" data-ru="обо мне"><span class="dash">—</span><span data-en="about me" data-ru="обо мне">about me</span></a>
     </div>
-    <div class="archive-note" data-en="each image is gathered by hand, now and then, since 2023" data-ru="каждое изображение собрано вручную, время от времени, с 2023 года по сей день">each image is gathered by hand, now and then, since 2023</div>
+    <div class="archive-note" data-en="each image is gathered by hand, now and then, since 2023" data-ru="все картиночки собраны вручную с 2023 года с перерывами и наплывами">each image is gathered by hand, now and then, since 2023</div>
   </aside>
   <main id="main">
     <div class="content-hdr">
@@ -993,7 +993,6 @@ const RAW_FILES = [
 
 const BASE_URL = "https://raw.githubusercontent.com/Lshfn/shablony/main/";
 
-// Функция для определения цвета на основе имени файла
 // (magenta/glamour, green/meadow, blue/deep, pink/rose, gold, turquoise, lilac)
 function detectColor(filename) {
   const lower = filename.toLowerCase();
@@ -1005,7 +1004,7 @@ function detectColor(filename) {
   if (lower.includes('turquoise') || lower.includes('cyan')) return 'turquoise';
   if (lower.includes('lilac') || lower.includes('purple')) return 'lilac';
   
-  // Если цвет не определён по имени, назначаем по первому тегу
+
   if (lower.includes('mp')) return Math.random() > 0.5 ? 'glamour' : 'deep';
   if (lower.includes('ff')) return 'rose';
   if (lower.includes('bp')) return 'turquoise';
@@ -1015,7 +1014,6 @@ function detectColor(filename) {
   return 'deep';
 }
 
-// Функция для извлечения тегов из имени файла
 function extractTags(filename) {
   const tags = [];
   const lower = filename.toLowerCase();
@@ -1026,15 +1024,12 @@ function extractTags(filename) {
   if (lower.includes('dk')) tags.push('dk');
   if (lower.includes('qc')) tags.push('qc');
   if (lower.includes('ac')) tags.push('ac');
-  
-  // Если тегов нет, добавляем dk как fallback
+
   if (tags.length === 0) tags.push('dk');
-  
-  // Убираем дубликаты
+
   return [...new Set(tags)];
 }
 
-// Создаём массив IMAGES
 const IMAGES = RAW_FILES.map(item => ({
   f: item.f,
   u: BASE_URL + item.u,
@@ -1110,7 +1105,6 @@ function applyFilter() {
   document.getElementById('empty').style.display = vis === 0 ? 'block' : 'none';
 }
 
-// Обработчики фильтров
 document.querySelectorAll('.tag').forEach(el => {
   el.addEventListener('click', () => {
     const type = el.dataset.filter;
@@ -1133,7 +1127,6 @@ document.querySelectorAll('.tag').forEach(el => {
   });
 });
 
-// Переключение размера сетки
 document.querySelectorAll('.gbtn').forEach(btn => {
   btn.addEventListener('click', () => {
     document.querySelectorAll('.gbtn').forEach(b => b.classList.remove('active'));
@@ -1145,7 +1138,6 @@ document.querySelectorAll('.gbtn').forEach(btn => {
   });
 });
 
-// Перемешивание
 function shuffle() {
   for (let i = order.length - 1; i > 0; i--) {
     const j = Math.floor(Math.random() * (i + 1));
@@ -1154,7 +1146,7 @@ function shuffle() {
   buildGrid();
 }
 
-// Лайтбокс
+
 function openLb(url, name) {
   document.getElementById('lb-img').src = url;
   document.getElementById('lb-name').innerText = name;
@@ -1173,7 +1165,6 @@ document.addEventListener('keydown', e => {
   if (e.key === 'Escape') closeLb();
 });
 
-// Переключение языка
 function toggleLang(btn) {
   lang = lang === 'en' ? 'ru' : 'en';
   btn.innerText = lang === 'en' ? 'read in rus' : 'читать на англ';
@@ -1186,7 +1177,6 @@ function toggleLang(btn) {
   });
 }
 
-// Запуск
 buildGrid();
 </script>
 
@@ -1528,8 +1518,8 @@ const PALETTE=['#FF0066','#FF3300','#FF6600','#FFAA00','#FFE600','#AAFF00','#00F
 // We call the public MW Word of the Day JSON feed + random from word lists
 // Since MW doesn't have public CORS API, use a large built-in dictionary
 // Words sourced from Merriam-Webster's unusual / evocative word collections
-const MW_ADJS=['numinous','plangent','vespertine','liminal','lambent','susurrant','effulgent','vellichor','fugacious','sempiternal','tenebrous','sidereal','gossamer','phosphene','petrichor','hiraeth','sonder','lacuna','apothecia','palimpsest','mellifluous','sibilant','crepuscular','iridescent','ephemeral','labyrinthine','quiescent','ineffable','ebullient','iridescent'];
-const MW_NOUNS=['reverie','solstice','umbra','penumbra','entropy','cascade','meridian','ossuary','palimpsest','vellum','lacunae','seraphim','phenology','aphelion','perigee','terminus','elegy','threnody','shibboleth','apotheosis','fugue','tessera','nimbus','aurora','nadir','zenith','patina','susurrus','catharsis','ephemera'];
+const MW_ADJS=['numinous','plangent','vespertine','liminal','lambent','susurrant','effulgent','vellichor','fugacious','sempiternal','tenebrous','crepuscular','noctilucent','mellifluous','halcyon','evanescent','chthonic','sibilant','auroral','eldritch','palimpsestic','diaphanous','threnodic','orphic','penumbral','ineffable','lucent','serein','oneiric','ethereal','cadent','moonglade','incandescent','reverberant','umbrageous','sidereal','sidereal','gossamer','phosphene','petrichor','hiraeth','sonder','lacuna','apothecia','palimpsest','mellifluous','sibilant','crepuscular','iridescent','ephemeral','labyrinthine','quiescent','ineffable','ebullient','iridescent'];
+const MW_NOUNS=['reverie','solstice','umbra','penumbra','entropy','cascade','meridian', 'equinox','eclipse','zenith','nadir','aether','firmament','reliquary','cenotaph','catacomb','codex','scriptorium','marginalia','incipit','rubric','folio','psalter','threnody','canticle','vespers','matins','ephemera','anabasis','anamnesis','syzygy','perihelion','occultation','parallax','tellurium','chiaroscuro','memento','vestige','remnant','substratum','interstice','threshold','abyss','eidolon','phantasm','numen','pleroma','ossuary','palimpsest','vellum','lacunae','seraphim','phenology','aphelion','perigee','terminus','elegy','threnody','shibboleth','apotheosis','fugue','tessera','nimbus','aurora','nadir','zenith','patina','susurrus','catharsis','ephemera'];
 
 // ═══════════════════════════ STATE ═══════════════════════════
 let OD=null,CD=null,zoom=1,layers=[],selL=0,curTool='scissors';
