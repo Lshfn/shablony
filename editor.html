@@ -1,27 +1,27 @@
-<!doctype html><html><head><meta charset="utf-8"><title>Photoshop</title><style>html,body{height:100%} #psd-ov{display:flex;flex-direction:column}</style></head><body><div id="psd-ov">  <!-- editor CSS scoped to #psd-ov -->
+<!doctype html><html><head><meta charset="utf-8"><title>Photoshop</title><link rel="icon" type="image/png" sizes="32x32" href="https://dariaivans.neocities.org/shablony_article/favicon.png"><style>html,body{height:100%} #psd-ov{display:flex;flex-direction:column}</style><style>html,body{cursor:url("cursors/blacwhite.cur"),default}a{cursor:url("cursors/link.cur"),pointer}[data-tool][title]{cursor:url("cursors/link.cur"),pointer}</style></head><body><div id="psd-ov">  <!-- editor CSS scoped to #psd-ov -->
   <style>
 
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
 #psd-ov{--bg:#636363;--p:#c0c0c0;--pd:#a8a8a8;--b1:#fff;--bd:#808080;--bdk:#404040;--blue:#000080;--f:Tahoma,sans-serif}
-#psd-ov{width:100%;height:100%;font-family:var(--f);font-size:11px;background:var(--bg);overflow:hidden;user-select:none;cursor:default}
-.btn{background:var(--p);padding:2px 8px;border-top:2px solid var(--b1);border-left:2px solid var(--b1);border-right:2px solid var(--bdk);border-bottom:2px solid var(--bdk);font:11px var(--f);cursor:pointer;white-space:nowrap;outline:none;display:inline-block}
+#psd-ov{width:100%;height:100%;font-family:var(--f);font-size:11px;background:var(--bg);overflow:hidden;user-select:none;cursor:url("cursors/blacwhite.cur"),default}
+.btn{background:var(--p);padding:2px 8px;border-top:2px solid var(--b1);border-left:2px solid var(--b1);border-right:2px solid var(--bdk);border-bottom:2px solid var(--bdk);font:11px var(--f);cursor:url("cursors/link.cur"),pointer;white-space:nowrap;outline:none;display:inline-block}
 .btn:active{border-top:2px solid var(--bdk);border-left:2px solid var(--bdk);border-right:2px solid var(--b1);border-bottom:2px solid var(--b1);padding:3px 7px 1px 9px}
-.pss{background:#fff;font:11px var(--f);padding:1px 3px;border-top:1px solid var(--bd);border-left:1px solid var(--bd);border-right:1px solid var(--b1);border-bottom:1px solid var(--b1);cursor:pointer}
-.psr{height:14px;cursor:pointer;accent-color:var(--blue)}
+.pss{background:#fff;font:11px var(--f);padding:1px 3px;border-top:1px solid var(--bd);border-left:1px solid var(--bd);border-right:1px solid var(--b1);border-bottom:1px solid var(--b1);cursor:url("cursors/link.cur"),pointer}
+.psr{height:14px;cursor:url("cursors/link.cur"),pointer;accent-color:var(--blue)}
 .tbar{background:linear-gradient(to right,#000080,#1084d0);color:#fff;font-size:11px;font-weight:bold;padding:3px 4px;display:flex;align-items:center;justify-content:space-between;cursor:move;flex-shrink:0}
-.tbtn{width:14px;height:14px;background:var(--p);border-top:1px solid var(--b1);border-left:1px solid var(--b1);border-right:1px solid var(--bd);border-bottom:1px solid var(--bd);display:flex;align-items:center;justify-content:center;font-size:8px;color:#000;cursor:pointer;flex-shrink:0}
+.tbtn{width:14px;height:14px;background:var(--p);border-top:1px solid var(--b1);border-left:1px solid var(--b1);border-right:1px solid var(--bd);border-bottom:1px solid var(--bd);display:flex;align-items:center;justify-content:center;font-size:8px;color:#000;cursor:url("cursors/link.cur"),pointer;flex-shrink:0}
 #mb{background:var(--p);border-bottom:1px solid var(--bd);padding:2px 4px;display:flex;align-items:center;gap:2px;height:22px;flex-shrink:0}
-.mi{padding:2px 6px;cursor:pointer}.mi:hover{background:var(--blue);color:#fff}
+.mi{padding:2px 6px;cursor:url("cursors/link.cur"),pointer}.mi:hover{background:var(--blue);color:#fff}
 #tb{background:var(--p);border-bottom:2px solid var(--bd);padding:3px 6px;display:flex;align-items:center;gap:5px;flex-wrap:wrap;min-height:32px;flex-shrink:0}
 .tsep{width:2px;height:20px;border-left:1px solid var(--bd);border-right:1px solid var(--b1);flex-shrink:0}
 #psd-ov #lay{display:flex;height:calc(100% - 54px - 18px);overflow:hidden}
 #tbx{width:52px;min-width:52px;background:var(--p);border-right:2px solid var(--bd);padding:4px 3px;display:flex;flex-direction:column;gap:1px;overflow-y:auto;flex-shrink:0}
 .tp{display:flex;gap:1px}
-.tt{width:22px;height:22px;background:var(--p);border-top:1px solid var(--b1);border-left:1px solid var(--b1);border-right:1px solid var(--bd);border-bottom:1px solid var(--bd);display:flex;align-items:center;justify-content:center;font-size:12px;cursor:pointer}
+.tt{width:22px;height:22px;background:var(--p);border-top:1px solid var(--b1);border-left:1px solid var(--b1);border-right:1px solid var(--bd);border-bottom:1px solid var(--bd);display:flex;align-items:center;justify-content:center;font-size:12px;cursor:url("cursors/link.cur"),pointer}
 .tt:hover{background:#d4d4d4}.tt.act{border-top:1px solid var(--bdk);border-left:1px solid var(--bdk);border-right:1px solid var(--b1);border-bottom:1px solid var(--b1);background:#b0b0b0}
 .tsp{height:3px}
 .swa{margin-top:4px;display:flex;justify-content:center}
-.swst{position:relative;width:32px;height:32px;cursor:pointer}
+.swst{position:relative;width:32px;height:32px;cursor:url("cursors/link.cur"),pointer}
 .swbg{position:absolute;bottom:0;right:0;width:20px;height:20px;background:#fff;border:1px solid #000}
 .swfg{position:absolute;top:0;left:0;width:20px;height:20px;background:#000;border:1px solid #000}
 .swl{font-size:9px;text-align:center;margin-top:1px}
@@ -34,7 +34,7 @@
 #rp{width:200px;min-width:200px;background:var(--p);border-left:2px solid var(--bd);display:flex;flex-direction:column;overflow-y:auto;flex-shrink:0}
 .rps{border-bottom:1px solid var(--bd)}
 .rpth{display:flex;border-bottom:1px solid var(--bd)}
-.rpt{padding:2px 7px;cursor:pointer;border-right:1px solid var(--bd);background:var(--pd);font-size:11px}
+.rpt{padding:2px 7px;cursor:url("cursors/link.cur"),pointer;border-right:1px solid var(--bd);background:var(--pd);font-size:11px}
 .rpt.on{background:var(--p);border-bottom:1px solid var(--p);margin-bottom:-1px}
 #navc{width:100%;height:80px;background:#000;display:block;border-top:1px solid var(--bd);border-left:1px solid var(--bd);border-right:1px solid var(--b1);border-bottom:1px solid var(--b1)}
 .rpb{padding:5px}
@@ -48,16 +48,16 @@
 .blrow select{flex:1;font-size:11px;font-family:var(--f);background:#fff;border-top:1px solid var(--bd);border-left:1px solid var(--bd);border-right:1px solid var(--b1);border-bottom:1px solid var(--b1);padding:1px 2px}
 .lockrow{display:flex;align-items:center;gap:3px;padding:2px 5px 3px;border-bottom:1px solid var(--bd);font-size:10px}
 .fg{display:grid;grid-template-columns:1fr 1fr;gap:3px;padding:4px}
-.fb{padding:3px 4px;font-size:10px;text-align:center;cursor:pointer;background:var(--p);border-top:1px solid var(--b1);border-left:1px solid var(--b1);border-right:1px solid var(--bd);border-bottom:1px solid var(--bd)}
+.fb{padding:3px 4px;font-size:10px;text-align:center;cursor:url("cursors/link.cur"),pointer;background:var(--p);border-top:1px solid var(--b1);border-left:1px solid var(--b1);border-right:1px solid var(--bd);border-bottom:1px solid var(--bd)}
 .fb:active,.fb.on{border-top:1px solid var(--bdk);border-left:1px solid var(--bdk);border-right:1px solid var(--b1);border-bottom:1px solid var(--b1);background:#b0b0b0}
 .fb.rst{background:#ffc0c0;grid-column:1/-1}
 .fb.full{grid-column:1/-1}
 .fb.emp{background:transparent;border:none;pointer-events:none;height:18px}
-.lr{display:flex;align-items:center;gap:3px;padding:3px 4px;border-bottom:1px solid var(--bd);cursor:pointer;font-size:11px}
+.lr{display:flex;align-items:center;gap:3px;padding:3px 4px;border-bottom:1px solid var(--bd);cursor:url("cursors/link.cur"),pointer;font-size:11px}
 .lr:hover{background:#d8d8d8}.lr.on{background:var(--blue);color:#fff}
 .lth{width:24px;height:18px;background:#808080;border:1px solid #404040;flex-shrink:0;overflow:hidden}
 .lth canvas{width:100%;height:100%}
-.le{width:16px;text-align:center;flex-shrink:0;cursor:pointer}
+.le{width:16px;text-align:center;flex-shrink:0;cursor:url("cursors/link.cur"),pointer}
 .ln{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:10px}
 .lbs{display:flex;gap:2px;padding:3px;border-top:1px solid var(--bd)}
 #wcwin{position:fixed;right:215px;bottom:40px;width:370px;z-index:400;display:none;flex-direction:column}
@@ -474,13 +474,16 @@ function doScissorsClick(e){
   const r=MC.getBoundingClientRect();const cx2=(e.clientX-r.left)/zoom,cy2=(e.clientY-r.top)/zoom;
   const base=layers[0]?.canvas;if(!base)return;
   const bcx=base.getContext('2d');bcx.save();
+  const cutScale=0.6;
+  const scaleCut=ctx=>{ctx.translate(cx2,cy2);ctx.scale(cutScale,cutScale);ctx.translate(-cx2,-cy2)};
+  scaleCut(bcx);
   const n1=18+Math.floor(Math.random()*14),bR=20+Math.random()*75;
   bcx.beginPath();for(let i=0;i<n1;i++){const a=(i/n1)*Math.PI*2,jr=bR*(0.1+Math.random()*2.1);bcx.lineTo(cx2+jr*Math.cos(a)+(Math.random()-0.5)*45,cy2+jr*Math.sin(a)+(Math.random()-0.5)*45)}
   bcx.closePath();bcx.globalCompositeOperation='destination-out';bcx.fill();
   const ang=Math.random()*Math.PI,slen=40+Math.random()*110;bcx.beginPath();
   for(let i=0;i<16;i++){const t=i/15,ox=(Math.random()-0.5)*24,oy=(Math.random()-0.5)*24;const px=cx2-slen/2*Math.cos(ang)+slen*t*Math.cos(ang)+ox,py=cy2-slen/2*Math.sin(ang)+slen*t*Math.sin(ang)+oy;i===0?bcx.moveTo(px,py):bcx.lineTo(px,py)}
   bcx.lineWidth=5+Math.random()*22;bcx.strokeStyle='rgba(0,0,0,1)';bcx.lineCap='round';bcx.stroke();bcx.restore();composite();updLUI();
-  const W=MC.width,H=MC.height,fc=document.createElement('canvas');fc.width=W;fc.height=H;const fctx=fc.getContext('2d');fctx.drawImage(MC,0,0);fctx.save();fctx.globalCompositeOperation='destination-in';fctx.beginPath();
+  const W=MC.width,H=MC.height,fc=document.createElement('canvas');fc.width=W;fc.height=H;const fctx=fc.getContext('2d');fctx.drawImage(MC,0,0);fctx.save();scaleCut(fctx);fctx.globalCompositeOperation='destination-in';fctx.beginPath();
   for(let i=0;i<14;i++){const a=(i/14)*Math.PI*2,jr=(bR+12)*(0.2+Math.random()*1.6);fctx.lineTo(cx2+jr*Math.cos(a)+(Math.random()-0.5)*28,cy2+jr*Math.sin(a)+(Math.random()-0.5)*28)}
   fctx.closePath();fctx.fill();fctx.restore();
   const el=document.createElement('div');el.className='frag';el.style.pointerEvents='none';
